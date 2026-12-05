@@ -14,7 +14,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* ===== SCREENS ===== */
   .screen {
     position: fixed;
     inset: 0;
@@ -33,9 +32,7 @@
     pointer-events: auto;
     transform: scale(1);
   }
-  .screen.flash {
-    animation: flashIn 0.4s ease;
-  }
+  .screen.flash { animation: flashIn 0.4s ease; }
   @keyframes flashIn {
     0% { opacity: 0; transform: scale(1.08); filter: brightness(2); }
     100% { opacity: 1; transform: scale(1); filter: brightness(1); }
@@ -58,12 +55,8 @@
     50% { opacity: 0.7; }
   }
 
-  /* ===== SCREEN 1: PHONE ===== */
-  .phone-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  /* PHONE */
+  .phone-wrap { display: flex; align-items: center; justify-content: center; }
   .phone {
     width: min(72vw, 300px);
     aspect-ratio: 9/18.5;
@@ -148,44 +141,21 @@
   .key.empty { visibility: hidden; }
   .key.del { font-size: 14px; }
 
-  /* ===== SCREEN 2: CASHIER PHOTO ===== */
+  /* CASHIER */
   #screen-cashier { padding: 0; }
-  .cashier-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .cashier-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* ===== SCREEN 3: ZOOM ===== */
+  /* ZOOM */
   #screen-zoom { padding: 0; overflow: hidden; }
-  .zoom-frame {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    position: relative;
-  }
-  .zoom-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1);
-  }
-  .zoom-img.zooming {
-    animation: zoomIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
+  .zoom-frame { width: 100%; height: 100%; overflow: hidden; position: relative; }
+  .zoom-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); }
+  .zoom-img.zooming { animation: zoomIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
   @keyframes zoomIn {
     0% { transform: scale(1); filter: brightness(1); }
     60% { transform: scale(2.2); filter: brightness(1.4); }
     100% { transform: scale(4); filter: brightness(3); opacity: 0; }
   }
-  .zoom-flash {
-    position: absolute;
-    inset: 0;
-    background: #fff;
-    opacity: 0;
-    pointer-events: none;
-  }
+  .zoom-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
   .zoom-flash.go { animation: flashWhite 0.65s ease forwards; }
   @keyframes flashWhite {
     0% { opacity: 0; }
@@ -194,21 +164,21 @@
     100% { opacity: 1; }
   }
 
-  /* ===== MEMORY SCREENS ===== */
-  .memory-screen { padding: 30px 20px; }
+  /* MEMORY */
+  .memory-screen { padding: 24px 20px; }
   .mem-count {
     color: rgba(255,240,220,0.35);
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .polaroid {
     background: #faf6ee;
-    padding: 14px 14px 46px;
+    padding: 12px 12px 42px;
     border-radius: 3px;
     box-shadow: 0 12px 40px rgba(0,0,0,0.6);
     transform: rotate(-2deg);
-    width: min(68vw, 290px);
+    width: min(62vw, 270px);
     position: relative;
   }
   .polaroid-img {
@@ -221,10 +191,7 @@
     position: relative;
   }
   .polaroid-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    width: 100%; height: 100%; object-fit: cover; display: block;
     filter: sepia(0.15) contrast(0.95) brightness(1.05);
   }
   .polaroid-img::after {
@@ -237,35 +204,33 @@
   }
   .polaroid-caption {
     position: absolute;
-    bottom: 12px;
-    left: 0;
-    right: 0;
+    bottom: 10px;
+    left: 0; right: 0;
     text-align: center;
     color: #8a6d4a;
-    font-size: 13px;
+    font-size: 12px;
     font-style: italic;
   }
 
-  /* ===== CHIBIS + SPEECH ===== */
+  /* CHIBIS */
   .chibi-row {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
-    margin-top: 20px;
+    gap: 6px;
+    margin-top: 16px;
     width: min(85vw, 360px);
     justify-content: center;
   }
   .chibi {
-    width: 80px;
+    width: 72px;
     height: auto;
     flex-shrink: 0;
     object-fit: contain;
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
   }
   .chibi-placeholder {
-    width: 60px;
-    height: 80px;
-    border-radius: 30px 30px 4px 4px;
+    width: 54px; height: 72px;
+    border-radius: 27px 27px 4px 4px;
     background: #f0d0a0;
     border: 2px solid #8a6d4a;
     flex-shrink: 0;
@@ -279,30 +244,26 @@
     background: #fff;
     border: 2px solid #8a6d4a;
     border-radius: 14px;
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 12px;
     color: #5a4a3a;
     position: relative;
-    max-width: 150px;
-    margin-bottom: 20px;
+    max-width: 130px;
+    margin-bottom: 18px;
   }
   .bubble::after {
     content: '';
     position: absolute;
     bottom: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
+    left: 14px;
+    width: 0; height: 0;
     border: 8px solid transparent;
     border-top-color: #8a6d4a;
     border-bottom: 0;
   }
-  .bubble.right::after {
-    left: auto;
-    right: 16px;
-  }
+  .bubble.right::after { left: auto; right: 14px; }
 
-  /* ===== CLOSING ===== */
+  /* CLOSING */
   .closing-text {
     color: #f5e6d3;
     font-size: 24px;
@@ -325,7 +286,6 @@
 </head>
 <body>
 
-<!-- SCREEN 1: PHONE -->
 <div class="screen active" id="screen-phone">
   <div class="phone-wrap">
     <div class="phone" id="phone">
@@ -357,13 +317,11 @@
   <div class="click-hint" id="hint1" style="display:none;">tap to continue →</div>
 </div>
 
-<!-- SCREEN 2: CASHIER PHOTO -->
 <div class="screen" id="screen-cashier">
   <img src="cashier.jpg" class="cashier-img" alt="">
   <div class="click-hint">tap →</div>
 </div>
 
-<!-- SCREEN 3: ZOOM -->
 <div class="screen" id="screen-zoom">
   <div class="zoom-frame">
     <img src="cashier.jpg" class="zoom-img" id="zoom-img" alt="">
@@ -371,10 +329,8 @@
   <div class="zoom-flash" id="zoom-flash"></div>
 </div>
 
-<!-- SCREEN 4: MEMORY LANE -->
 <div class="screen memory-screen" id="screen-memory"></div>
 
-<!-- SCREEN 5: CLOSING -->
 <div class="screen" id="screen-closing">
   <div class="closing-text">
     I LOVE YOU<br>ALWAYS ~
@@ -386,15 +342,25 @@
 (function() {
   var entered = '';
   var CORRECT = '456838';
-  var MEMORIES = [
-    { img: 'memory1.jpg', caption: 'the beginning', left: 'HIII', right: 'HII!' },
-    { img: 'memory2.jpg', caption: 'that one day', left: 'HIII', right: 'HII!' },
-    { img: 'memory3.jpg', caption: 'you laughed', left: 'HIII', right: 'HII!' },
-    { img: 'memory4.jpg', caption: 'us, always', left: 'HIII', right: 'HII!' },
-    { img: 'memory5.jpg', caption: 'three years', left: 'HIII', right: 'HII!' }
-  ];
-  var memoryIdx = 0;
 
+  // ===== 9 MEMORIES =====
+  // Chibi emotions: replace with your actual 3 emotions each
+  // e.g. 'happy', 'nervous', 'laughing' for you; 'happy', 'surprised', 'blush' for her
+  var MEMORIES = [
+    { img: 'memory1.jpg', caption: 'marshmallows with you',    meEmotion: 'happy',    herEmotion: 'happy' },
+    { img: 'memory2.jpg', caption: 'sports fest, screaming',   meEmotion: 'happy',    herEmotion: 'happy' },
+    { img: 'memory3.jpg', caption: 'making your present',      meEmotion: 'nervous',  herEmotion: 'surprised' },
+    { img: 'memory4.jpg', caption: 'the cat who played cupid', meEmotion: 'happy',    herEmotion: 'happy' },
+    { img: 'memory5.jpg', caption: 'our most awkward photo',   meEmotion: 'nervous',  herEmotion: 'surprised' },
+    { img: 'memory6.jpg', caption: 'the best ladybug date',    meEmotion: 'happy',    herEmotion: 'happy' },
+    { img: 'memory7.jpg', caption: 'stuck under the bridge',   meEmotion: 'nervous',  herEmotion: 'surprised' },
+    { img: 'memory8.jpg', caption: 'walking you home',         meEmotion: 'happy',    herEmotion: 'happy' },
+    { img: 'memory9.jpg', caption: 'kissing you',              meEmotion: 'happy',    herEmotion: 'surprised' }
+  ];
+  var BUBBLE_LEFT = 'HIII';
+  var BUBBLE_RIGHT = 'HII!';
+
+  var memoryIdx = 0;
   var dots = document.getElementById('dots').children;
   var phone = document.getElementById('phone');
   var hint1 = document.getElementById('hint1');
@@ -409,18 +375,12 @@
       dots[i].classList.toggle('filled', i < entered.length);
     }
   }
-
   function shake() {
     phone.classList.add('shake');
     setTimeout(function() { phone.classList.remove('shake'); }, 450);
   }
-
   function handleKey(k) {
-    if (k === 'del') {
-      entered = entered.slice(0, -1);
-      updateDots();
-      return;
-    }
+    if (k === 'del') { entered = entered.slice(0, -1); updateDots(); return; }
     if (entered.length >= 6) return;
     entered += k;
     updateDots();
@@ -433,7 +393,6 @@
       }
     }
   }
-
   document.getElementById('keypad').addEventListener('click', function(e) {
     var btn = e.target.closest('.key');
     if (!btn || btn.classList.contains('empty')) return;
@@ -453,6 +412,10 @@
     setTimeout(function() { transitionLock = false; }, 400);
   }
 
+  function chibiHTML(src, fallback) {
+    return '<img src="' + src + '" class="chibi" alt="" onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder&quot;>' + fallback + '</div>\'">';
+  }
+
   function renderMemory() {
     var m = MEMORIES[memoryIdx];
     memoryScreen.innerHTML =
@@ -462,10 +425,10 @@
         '<div class="polaroid-caption">' + m.caption + '</div>' +
       '</div>' +
       '<div class="chibi-row">' +
-        '<img src="chibi-me.png" class="chibi" alt="" onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder&quot;>me</div>\'">' +
-        '<div class="bubble">' + m.left + '</div>' +
-        '<div class="bubble right">' + m.right + '</div>' +
-        '<img src="chibi-her.png" class="chibi" alt="" onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder&quot;>her</div>\'">' +
+        chibiHTML('chibi-me-' + m.meEmotion + '.png', 'me') +
+        '<div class="bubble">' + BUBBLE_LEFT + '</div>' +
+        '<div class="bubble right">' + BUBBLE_RIGHT + '</div>' +
+        chibiHTML('chibi-her-' + m.herEmotion + '.png', 'her') +
       '</div>' +
       '<div class="click-hint">tap →</div>';
   }
@@ -476,9 +439,7 @@
     void zoomImg.offsetWidth;
     zoomImg.classList.add('zooming');
     zoomFlash.classList.add('go');
-    setTimeout(function() {
-      if (callback) callback();
-    }, 620);
+    setTimeout(function() { if (callback) callback(); }, 620);
   }
 
   document.body.addEventListener('click', function(e) {
@@ -528,7 +489,6 @@
     if (e.key >= '0' && e.key <= '9') handleKey(e.key);
     if (e.key === 'Backspace') handleKey('del');
   });
-
 })();
 </script>
 </body>
