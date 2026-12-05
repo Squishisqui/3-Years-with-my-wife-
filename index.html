@@ -170,7 +170,7 @@
     color: rgba(255,240,220,0.35);
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .polaroid {
     background: #faf6ee;
@@ -212,14 +212,15 @@
     font-style: italic;
   }
 
-  /* CHIBIS */
-  .chibi-row {
+  /* CHIBIS + DIALOGUE */
+  .dialogue-area {
     display: flex;
     align-items: flex-end;
-    gap: 6px;
+    gap: 8px;
     margin-top: 16px;
-    width: min(85vw, 360px);
+    width: min(88vw, 370px);
     justify-content: center;
+    min-height: 120px;
   }
   .chibi {
     width: 72px;
@@ -227,6 +228,12 @@
     flex-shrink: 0;
     object-fit: contain;
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  }
+  .chibi.dim {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
+    opacity: 0.6;
+    transform: scale(0.92);
   }
   .chibi-placeholder {
     width: 54px; height: 72px;
@@ -239,19 +246,41 @@
     justify-content: center;
     font-size: 10px;
     color: #7a5a3a;
+    transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  }
+  .chibi-placeholder.dim {
+    filter: grayscale(0.85) brightness(0.55);
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  .bubble-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    min-height: 70px;
+    justify-content: flex-end;
   }
   .bubble {
     background: #fff;
     border: 2px solid #8a6d4a;
     border-radius: 14px;
-    padding: 7px 12px;
+    padding: 8px 13px;
     font-size: 12px;
     color: #5a4a3a;
+    line-height: 1.4;
     position: relative;
-    max-width: 130px;
-    margin-bottom: 18px;
+    max-width: 200px;
+    text-align: center;
+    animation: bubbleIn 0.3s ease;
   }
-  .bubble::after {
+  @keyframes bubbleIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble.me::after {
     content: '';
     position: absolute;
     bottom: -8px;
@@ -261,7 +290,31 @@
     border-top-color: #8a6d4a;
     border-bottom: 0;
   }
-  .bubble.right::after { left: auto; right: 14px; }
+  .bubble.her::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 14px;
+    width: 0; height: 0;
+    border: 8px solid transparent;
+    border-top-color: #8a6d4a;
+    border-bottom: 0;
+  }
+  .bubble.shared {
+    background: #fff0f5;
+    border-color: #e05a8a;
+  }
+  .bubble.shared::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    margin-left: -8px;
+    width: 0; height: 0;
+    border: 8px solid transparent;
+    border-top-color: #e05a8a;
+    border-bottom: 0;
+  }
 
   /* CLOSING */
   .closing-text {
@@ -286,6 +339,7 @@
 </head>
 <body>
 
+<!-- PHONE -->
 <div class="screen active" id="screen-phone">
   <div class="phone-wrap">
     <div class="phone" id="phone">
@@ -317,11 +371,13 @@
   <div class="click-hint" id="hint1" style="display:none;">tap to continue →</div>
 </div>
 
+<!-- CASHIER -->
 <div class="screen" id="screen-cashier">
   <img src="cashier.jpg" class="cashier-img" alt="">
   <div class="click-hint">tap →</div>
 </div>
 
+<!-- ZOOM -->
 <div class="screen" id="screen-zoom">
   <div class="zoom-frame">
     <img src="cashier.jpg" class="zoom-img" id="zoom-img" alt="">
@@ -329,8 +385,10 @@
   <div class="zoom-flash" id="zoom-flash"></div>
 </div>
 
+<!-- MEMORY -->
 <div class="screen memory-screen" id="screen-memory"></div>
 
+<!-- CLOSING -->
 <div class="screen" id="screen-closing">
   <div class="closing-text">
     I LOVE YOU<br>ALWAYS ~
@@ -343,24 +401,76 @@
   var entered = '';
   var CORRECT = '456838';
 
-  // ===== 9 MEMORIES =====
-  // Chibi emotions: replace with your actual 3 emotions each
-  // e.g. 'happy', 'nervous', 'laughing' for you; 'happy', 'surprised', 'blush' for her
+  // ===== MEMORIES =====
+  // Each memory has lines. A line = { who: 'me' | 'her' | 'shared', text, emotion }
+  // Emotion = filename suffix for that chibi (chibi-me-<emotion>.png / chibi-her-<emotion>.png)
   var MEMORIES = [
-    { img: 'memory1.jpg', caption: 'marshmallows with you',    meEmotion: 'happy',    herEmotion: 'happy' },
-    { img: 'memory2.jpg', caption: 'sports fest, screaming',   meEmotion: 'happy',    herEmotion: 'happy' },
-    { img: 'memory3.jpg', caption: 'making your present',      meEmotion: 'nervous',  herEmotion: 'surprised' },
-    { img: 'memory4.jpg', caption: 'the cat who played cupid', meEmotion: 'happy',    herEmotion: 'happy' },
-    { img: 'memory5.jpg', caption: 'our most awkward photo',   meEmotion: 'nervous',  herEmotion: 'surprised' },
-    { img: 'memory6.jpg', caption: 'the best ladybug date',    meEmotion: 'happy',    herEmotion: 'happy' },
-    { img: 'memory7.jpg', caption: 'stuck under the bridge',   meEmotion: 'nervous',  herEmotion: 'surprised' },
-    { img: 'memory8.jpg', caption: 'walking you home',         meEmotion: 'happy',    herEmotion: 'happy' },
-    { img: 'memory9.jpg', caption: 'kissing you',              meEmotion: 'happy',    herEmotion: 'surprised' }
+    {
+      img: 'memory1.jpg', caption: 'marshmallows',
+      lines: [
+        { who: 'me',  text: 'remember the first interaction we had... you flipping me off', emotion: 'happy' },
+        { who: 'her', text: 'HEY! you deserved it!', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory2.jpg', caption: 'sports fest',
+      lines: [
+        { who: 'her', text: 'how is the sports day special?', emotion: 'happy' },
+        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'nervous' }
+      ]
+    },
+    {
+      img: 'memory3.jpg', caption: 'making your present',
+      lines: [
+        { who: 'her', text: 'WAIT i remember this! never showed me the progress', emotion: 'blush' },
+        { who: 'me',  text: 'well... it looks like a mess ok.. i was going through it', emotion: 'laughing' }
+      ]
+    },
+    {
+      img: 'memory4.jpg', caption: 'the cat who played cupid',
+      lines: [
+        { who: 'her', text: 'KITTYYYYY!!!!!', emotion: 'happy' },
+        { who: 'me',  text: 'ISTG bro was the ultimate wingman, got to be near you without being awk', emotion: 'laughing' }
+      ]
+    },
+    {
+      img: 'memory5.jpg', caption: 'our most awkward photo',
+      lines: [
+        { who: 'me',  text: 'NOOO whyyy it\'s such an awkward picture', emotion: 'laughing' },
+        { who: 'her', text: 'it\'s okkk i love it <3', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory6.jpg', caption: 'the best ladybug date',
+      lines: [
+        { who: 'me',  text: 'remember my most "planned perfect date EVERRR"', emotion: 'happy' },
+        { who: 'her', text: 'not like i\'ve a pic from that day as my pfp or anything', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory7.jpg', caption: 'stuck under the bridge',
+      lines: [
+        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'nervous' },
+        { who: 'her', text: 'flop? hey we cuddled under a bridge... i\'d say that\'s romantic', emotion: 'happy' }
+      ]
+    },
+    {
+      img: 'memory8.jpg', caption: 'walking you home',
+      lines: [
+        { who: 'me',  text: 'speaking of cuddling... i love the bus rides', emotion: 'happy' },
+        { who: 'her', text: 'i feel sleepy just thinking about it', emotion: 'blush' }
+      ]
+    },
+    {
+      img: 'memory9.jpg', caption: 'kissing you',
+      lines: [
+        { who: 'shared', text: 'ehehehehe', emotion: 'blush' }
+      ]
+    }
   ];
-  var BUBBLE_LEFT = 'HIII';
-  var BUBBLE_RIGHT = 'HII!';
 
   var memoryIdx = 0;
+  var lineIdx = 0;
   var dots = document.getElementById('dots').children;
   var phone = document.getElementById('phone');
   var hint1 = document.getElementById('hint1');
@@ -412,25 +522,84 @@
     setTimeout(function() { transitionLock = false; }, 400);
   }
 
-  function chibiHTML(src, fallback) {
-    return '<img src="' + src + '" class="chibi" alt="" onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder&quot;>' + fallback + '</div>\'">';
+  // ===== CHIBI HELPERS =====
+  function meChibi(emotion, dim) {
+    return '<img src="chibi-me-' + emotion + '.png" class="chibi' + (dim ? ' dim' : '') + '" alt="" ' +
+      'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>me</div>\'">';
+  }
+  function herChibi(emotion, dim) {
+    return '<img src="chibi-her-' + emotion + '.png" class="chibi' + (dim ? ' dim' : '') + '" alt="" ' +
+      'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>her</div>\'">';
   }
 
+  // ===== RENDER MEMORY AT CURRENT LINE =====
   function renderMemory() {
     var m = MEMORIES[memoryIdx];
+    var line = m.lines[lineIdx];
+
+    // decide chibi emotions + who's lit
+    var meEmotion = 'happy', herEmotion = 'happy';
+    var meDim = false, herDim = false;
+
+    if (line.who === 'shared') {
+      // both lit, use the shared emotion for both
+      meEmotion = line.emotion;
+      herEmotion = line.emotion;
+      meDim = false;
+      herDim = false;
+    } else {
+      // find the most recent emotion for each speaker up to this line
+      var lastMe = null, lastHer = null;
+      for (var i = 0; i <= lineIdx; i++) {
+        if (m.lines[i].who === 'me') lastMe = m.lines[i].emotion;
+        if (m.lines[i].who === 'her') lastHer = m.lines[i].emotion;
+      }
+      meEmotion = lastMe || 'happy';
+      herEmotion = lastHer || 'happy';
+      meDim = (line.who !== 'me');
+      herDim = (line.who !== 'her');
+    }
+
+    var bubbleClass = line.who === 'shared' ? 'bubble shared' : 'bubble ' + line.who;
+
     memoryScreen.innerHTML =
       '<div class="mem-count">MEMORY ' + (memoryIdx + 1) + ' / ' + MEMORIES.length + '</div>' +
       '<div class="polaroid">' +
         '<div class="polaroid-img"><img src="' + m.img + '" alt=""></div>' +
         '<div class="polaroid-caption">' + m.caption + '</div>' +
       '</div>' +
-      '<div class="chibi-row">' +
-        chibiHTML('chibi-me-' + m.meEmotion + '.png', 'me') +
-        '<div class="bubble">' + BUBBLE_LEFT + '</div>' +
-        '<div class="bubble right">' + BUBBLE_RIGHT + '</div>' +
-        chibiHTML('chibi-her-' + m.herEmotion + '.png', 'her') +
+      '<div class="dialogue-area">' +
+        meChibi(meEmotion, meDim) +
+        '<div class="bubble-area">' +
+          '<div class="' + bubbleClass + '">' + line.text + '</div>' +
+        '</div>' +
+        herChibi(herEmotion, herDim) +
       '</div>' +
       '<div class="click-hint">tap →</div>';
+  }
+
+  // ===== TAP HANDLING IN MEMORY =====
+  function advanceMemory() {
+    var m = MEMORIES[memoryIdx];
+    if (lineIdx < m.lines.length - 1) {
+      // reveal next line in same memory
+      lineIdx++;
+      renderMemory();
+    } else {
+      // move to next memory
+      memoryIdx++;
+      lineIdx = 0;
+      if (memoryIdx >= MEMORIES.length) {
+        showScreen('screen-closing');
+      } else {
+        renderMemory();
+        memoryScreen.classList.remove('active');
+        void memoryScreen.offsetWidth;
+        memoryScreen.classList.add('active');
+        memoryScreen.classList.add('flash');
+        setTimeout(function() { memoryScreen.classList.remove('flash'); }, 450);
+      }
+    }
   }
 
   function playZoom(callback) {
@@ -457,6 +626,7 @@
       setTimeout(function() {
         playZoom(function() {
           memoryIdx = 0;
+          lineIdx = 0;
           renderMemory();
           var memEl = document.getElementById('screen-memory');
           document.querySelector('.screen.active').classList.remove('active');
@@ -470,17 +640,7 @@
       return;
     }
     if (currentScreen === 'screen-memory') {
-      memoryIdx++;
-      if (memoryIdx >= MEMORIES.length) {
-        showScreen('screen-closing');
-      } else {
-        renderMemory();
-        memoryScreen.classList.remove('active');
-        void memoryScreen.offsetWidth;
-        memoryScreen.classList.add('active');
-        memoryScreen.classList.add('flash');
-        setTimeout(function() { memoryScreen.classList.remove('flash'); }, 450);
-      }
+      advanceMemory();
       return;
     }
   });
