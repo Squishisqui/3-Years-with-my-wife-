@@ -27,11 +27,7 @@
     transition: opacity 0.35s ease, transform 0.35s ease;
     background: #1a1410;
   }
-  .screen.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: scale(1);
-  }
+  .screen.active { opacity: 1; pointer-events: auto; transform: scale(1); }
   .screen.flash { animation: flashIn 0.4s ease; }
   @keyframes flashIn {
     0% { opacity: 0; transform: scale(1.08); filter: brightness(2); }
@@ -129,21 +125,35 @@
   .key.empty { visibility: hidden; }
   .key.del { font-size: 14px; }
 
-  /* CASHIER */
-  #screen-cashier { padding: 0; }
-  .cashier-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* ZOOM */
-  #screen-zoom { padding: 0; overflow: hidden; }
-  .zoom-frame { width: 100%; height: 100%; overflow: hidden; position: relative; }
-  .zoom-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); }
-  .zoom-img.zooming { animation: zoomIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  /* CASHIER + ZOOM (combined) */
+  #screen-cashier { padding: 0; overflow: hidden; }
+  .cashier-frame {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .cashier-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transform-origin: center center;
+  }
+  .cashier-img.zooming {
+    animation: zoomIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
   @keyframes zoomIn {
     0% { transform: scale(1); filter: brightness(1); }
     60% { transform: scale(2.2); filter: brightness(1.4); }
     100% { transform: scale(4); filter: brightness(3); opacity: 0; }
   }
-  .zoom-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .zoom-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+  }
   .zoom-flash.go { animation: flashWhite 0.65s ease forwards; }
   @keyframes flashWhite {
     0% { opacity: 0; }
@@ -221,7 +231,6 @@
   .chibi-placeholder.dim {
     filter: grayscale(0.85) brightness(0.55); opacity: 0.6; transform: scale(0.9);
   }
-
   .bubble-wrap {
     position: absolute; bottom: 100%; left: 50%;
     transform: translateX(-50%);
@@ -256,19 +265,67 @@
     width: max-content; max-width: 220px;
   }
 
-  <!-- JOKE SCREEN -->
-<div class="screen joke-screen" id="screen-joke">
-  <img src="bouquet.png" class="bouquet-img" alt=""
-       onerror="this.style.display='none';document.getElementById('screen-joke').style.background='linear-gradient(160deg,#3a2e24,#1a1410)';">
-  <div class="joke-overlay">
-    <div class="joke-row">
-      <div class="joke-bubble">your password silly</div>
-      <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
-           onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
-    </div>
-    <button class="try-again" id="try-again">try again →</button>
-  </div>
-</div>
+  /* JOKE SCREEN */
+  .joke-screen {
+    padding: 0;
+    position: relative;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .bouquet-img {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .joke-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    width: 100%;
+    padding: 0 20px 60px;
+    background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, rgba(26,20,16,0.3) 55%, transparent 100%);
+  }
+  .joke-row {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 10px; position: relative;
+  }
+  .joke-chibi {
+    width: 160px; height: auto; object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.65));
+  }
+  .joke-chibi-placeholder {
+    width: 115px; height: 150px; border-radius: 57px 57px 6px 6px;
+    background: #f0d0a0; border: 2px solid #8a6d4a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #7a5a3a;
+  }
+  .joke-bubble {
+    background: #fff; border: 2px solid #8a6d4a; border-radius: 14px;
+    padding: 10px 16px; font-size: 15px; color: #5a4a3a;
+    line-height: 1.35; position: relative;
+    max-width: 220px; text-align: center;
+    margin-bottom: 60px;
+  }
+  .joke-bubble::after {
+    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
+    width: 0; height: 0; border: 9px solid transparent;
+    border-top-color: #8a6d4a; border-bottom: 0;
+  }
+  .try-again {
+    margin-top: 26px;
+    background: #e05a8a; color: #fff;
+    border: none; border-radius: 24px;
+    padding: 12px 28px;
+    font-size: 15px; font-family: inherit; font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(224,90,138,0.5);
+    transition: transform 0.1s;
+  }
+  .try-again:active { transform: scale(0.95); }
+
   /* CLOSING */
   .closing-text {
     color: #f5e6d3; font-size: 24px;
@@ -313,21 +370,15 @@
       </div>
     </div>
   </div>
-  <div class="click-hint" id="hint1" style="display:none;">tap to continue →</div>
 </div>
 
-<!-- CASHIER -->
+<!-- CASHIER + ZOOM -->
 <div class="screen" id="screen-cashier">
-  <img src="cashier.jpg" class="cashier-img" alt="">
-  <div class="click-hint">tap →</div>
-</div>
-
-<!-- ZOOM -->
-<div class="screen" id="screen-zoom">
-  <div class="zoom-frame">
-    <img src="cashier.jpg" class="zoom-img" id="zoom-img" alt="">
+  <div class="cashier-frame">
+    <img src="cashier.jpg" class="cashier-img" id="cashier-img" alt="">
   </div>
   <div class="zoom-flash" id="zoom-flash"></div>
+  <div class="click-hint" id="cashier-hint">tap to zoom in →</div>
 </div>
 
 <!-- MEMORY -->
@@ -336,13 +387,15 @@
 <!-- JOKE SCREEN -->
 <div class="screen joke-screen" id="screen-joke">
   <img src="bouquet.png" class="bouquet-img" alt=""
-       onerror="this.outerHTML='&lt;div style=&quot;width:min(70vw,300px);height:30vh;border:2px dashed #8a6d4a;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#c9a87c;margin-bottom:8px;&quot;&gt;bouquet.png&lt;/div&gt;'">
-  <div class="joke-row">
-    <div class="joke-bubble">your password silly</div>
-    <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
-         onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
+       onerror="this.style.display='none';document.getElementById('screen-joke').style.background='linear-gradient(160deg,#3a2e24,#1a1410)';">
+  <div class="joke-overlay">
+    <div class="joke-row">
+      <div class="joke-bubble">your password silly</div>
+      <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
+           onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
+    </div>
+    <button class="try-again" id="try-again">try again →</button>
   </div>
-  <button class="try-again" id="try-again">try again →</button>
 </div>
 
 <!-- CLOSING -->
@@ -429,10 +482,10 @@
   var lineIdx = 0;
   var dots = document.getElementById('dots').children;
   var phone = document.getElementById('phone');
-  var hint1 = document.getElementById('hint1');
-  var memoryScreen = document.getElementById('screen-memory');
-  var zoomImg = document.getElementById('zoom-img');
+  var cashierImg = document.getElementById('cashier-img');
+  var cashierHint = document.getElementById('cashier-hint');
   var zoomFlash = document.getElementById('zoom-flash');
+  var memoryScreen = document.getElementById('screen-memory');
   var currentScreen = 'screen-phone';
   var transitionLock = false;
 
@@ -452,8 +505,8 @@
     updateDots();
     if (entered.length === 6) {
       if (entered === HER_PASS) {
-        setTimeout(function() { hint1.style.display = 'block'; }, 300);
         phone.style.boxShadow = '0 20px 60px rgba(224,90,138,0.6), 0 0 40px rgba(224,90,138,0.4), inset 0 0 0 2px #333';
+        setTimeout(function() { showScreen('screen-cashier'); }, 350);
       } else if (entered === JOKE_PASS) {
         setTimeout(function() { showScreen('screen-joke'); }, 250);
       } else {
@@ -556,53 +609,53 @@
     }
   }
 
-  function playZoom(callback) {
-    zoomImg.classList.remove('zooming');
+  // ZOOM happens ON the cashier screen
+  function triggerZoom() {
+    transitionLock = true;
+    cashierHint.style.display = 'none';
+    cashierImg.classList.remove('zooming');
     zoomFlash.classList.remove('go');
-    void zoomImg.offsetWidth;
-    zoomImg.classList.add('zooming');
+    void cashierImg.offsetWidth;
+    cashierImg.classList.add('zooming');
     zoomFlash.classList.add('go');
-    setTimeout(function() { if (callback) callback(); }, 620);
+
+    setTimeout(function() {
+      memoryIdx = 0;
+      lineIdx = 0;
+      renderMemory();
+      var memEl = document.getElementById('screen-memory');
+      var oldEl = document.querySelector('.screen.active');
+      if (oldEl) oldEl.classList.remove('active');
+      memEl.classList.add('active');
+      memEl.classList.add('flash');
+      setTimeout(function() { memEl.classList.remove('flash'); }, 450);
+      currentScreen = 'screen-memory';
+      transitionLock = false;
+
+      // reset cashier zoom state so if they ever return it's clean
+      setTimeout(function() {
+        cashierImg.classList.remove('zooming');
+        zoomFlash.classList.remove('go');
+        cashierHint.style.display = '';
+      }, 200);
+    }, 620);
   }
 
-  // try again button on joke screen
   document.getElementById('try-again').addEventListener('click', function(e) {
     e.stopPropagation();
     entered = '';
     updateDots();
     phone.style.boxShadow = '';
     showScreen('screen-phone');
-    hint1.style.display = 'none';
   });
 
   document.body.addEventListener('click', function(e) {
     if (e.target.closest('#keypad')) return;
     if (e.target.closest('#try-again')) return;
-
-    if (currentScreen === 'screen-phone') {
-      if (hint1.style.display !== 'block') return;
-      showScreen('screen-cashier');
-      return;
-    }
     if (transitionLock) return;
 
     if (currentScreen === 'screen-cashier') {
-      transitionLock = true;
-      showScreen('screen-zoom');
-      setTimeout(function() {
-        playZoom(function() {
-          memoryIdx = 0;
-          lineIdx = 0;
-          renderMemory();
-          var memEl = document.getElementById('screen-memory');
-          document.querySelector('.screen.active').classList.remove('active');
-          memEl.classList.add('active');
-          memEl.classList.add('flash');
-          setTimeout(function() { memEl.classList.remove('flash'); }, 450);
-          currentScreen = 'screen-memory';
-          transitionLock = false;
-        });
-      }, 400);
+      triggerZoom();
       return;
     }
     if (currentScreen === 'screen-memory') {
