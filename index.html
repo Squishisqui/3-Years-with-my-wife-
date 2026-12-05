@@ -218,9 +218,9 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 8px;                    /* pulled up so bigger chibis fit */
     width: min(94vw, 400px);
-    min-height: 190px;
+    min-height: 230px;                  /* more room for bigger chibis */
     position: relative;
   }
   .chibi-col {
@@ -230,15 +230,16 @@
     justify-content: flex-end;
     width: 45%;
     position: relative;
-    min-height: 190px;
+    min-height: 230px;
   }
   .chibi {
-    width: 140px;
+    width: 175px;                       /* BIGGER */
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
     transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
     margin-top: auto;
+    margin-bottom: -14px;               /* brought DOWN */
   }
   .chibi.dim {
     filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
@@ -246,8 +247,8 @@
     transform: scale(0.9);
   }
   .chibi-placeholder {
-    width: 100px; height: 130px;
-    border-radius: 50px 50px 6px 6px;
+    width: 125px; height: 162px;        /* scaled to match */
+    border-radius: 62px 62px 6px 6px;
     background: #f0d0a0;
     border: 2px solid #8a6d4a;
     display: flex;
@@ -256,6 +257,7 @@
     font-size: 12px;
     color: #7a5a3a;
     margin-top: auto;
+    margin-bottom: -14px;
     transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   }
   .chibi-placeholder.dim {
@@ -264,27 +266,21 @@
     transform: scale(0.9);
   }
 
-  /* Bubble anchored above the chibi's head — lower + nudged inward */
+  /* Bubble anchored above the chibi's head — lowered + nudged inward */
   .bubble-wrap {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: -29px;                /* dropped down toward the chibi */
+    margin-bottom: -28px;               /* dropped way down toward the chibi */
     display: flex;
     justify-content: center;
     width: max-content;
     max-width: 200px;
     z-index: 5;
   }
-  /* my bubble nudges right (inward) */
-  .chibi-col:first-child .bubble-wrap {
-    margin-left: 26px;
-  }
-  /* her bubble nudges left (inward) */
-  .chibi-col:last-child .bubble-wrap {
-    margin-right: 26px;
-  }
+  .chibi-col:first-child .bubble-wrap { margin-left: 26px; }
+  .chibi-col:last-child .bubble-wrap { margin-right: 26px; }
   .bubble {
     background: #fff;
     border: 2px solid #8a6d4a;
@@ -324,7 +320,7 @@
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: -18px;
+    margin-bottom: -28px;
     z-index: 6;
     display: flex;
     justify-content: center;
