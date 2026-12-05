@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enter</title>
+<title>Our Story</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -13,12 +13,47 @@
     overflow: hidden;
     -webkit-tap-highlight-color: transparent;
   }
-  body {
+
+  .screen {
+    position: fixed;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.04);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    background: #1a1410;
   }
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+  .screen.flash { animation: flashIn 0.4s ease; }
+  @keyframes flashIn {
+    0% { opacity: 0; transform: scale(1.08); filter: brightness(2); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+
+  .click-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,240,220,0.5);
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.7; } }
+
+  /* PHONE */
+  .phone-wrap { display: flex; align-items: center; justify-content: center; }
   .phone {
     width: min(72vw, 300px);
     aspect-ratio: 9/18.5;
@@ -47,23 +82,18 @@
   .phone::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 50%;
+    top: 0; left: 50%;
     transform: translateX(-50%);
-    width: 40%;
-    height: 22px;
+    width: 40%; height: 22px;
     background: #111;
     border-radius: 0 0 16px 16px;
     z-index: 5;
   }
   .phone-screen {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     background: linear-gradient(160deg, #ffd9e8, #ffeaf2 40%, #fff5f8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     padding: 40px 20px 30px;
   }
   .lock-icon { font-size: 28px; margin-bottom: 8px; }
@@ -80,8 +110,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    width: 100%;
-    max-width: 220px;
+    width: 100%; max-width: 220px;
   }
   .key {
     aspect-ratio: 1;
@@ -89,58 +118,361 @@
     background: rgba(255,255,255,0.7);
     border: 1px solid rgba(224,90,138,0.25);
     color: #b05a7a;
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 20px; font-weight: bold;
     cursor: pointer;
     transition: background 0.1s, transform 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-family: inherit;
     user-select: none;
   }
   .key:active { background: #f5c6d8; transform: scale(0.92); }
   .key.empty { visibility: hidden; }
   .key.del { font-size: 14px; }
+
+  /* CASHIER */
+  #screen-cashier { padding: 0; }
+  .cashier-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ZOOM */
+  #screen-zoom { padding: 0; overflow: hidden; }
+  .zoom-frame { width: 100%; height: 100%; overflow: hidden; position: relative; }
+  .zoom-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); }
+  .zoom-img.zooming { animation: zoomIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes zoomIn {
+    0% { transform: scale(1); filter: brightness(1); }
+    60% { transform: scale(2.2); filter: brightness(1.4); }
+    100% { transform: scale(4); filter: brightness(3); opacity: 0; }
+  }
+  .zoom-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .zoom-flash.go { animation: flashWhite 0.65s ease forwards; }
+  @keyframes flashWhite {
+    0% { opacity: 0; }
+    70% { opacity: 0; }
+    85% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  /* MEMORY */
+  .memory-screen { padding: 16px 14px; }
+  .mem-count {
+    color: rgba(255,240,220,0.35);
+    font-size: 11px; letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+  .polaroid {
+    background: #faf6ee;
+    padding: 14px 14px 48px;
+    border-radius: 3px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    transform: rotate(-2deg);
+    width: min(78vw, 340px);
+    position: relative;
+  }
+  .polaroid-img {
+    aspect-ratio: 1;
+    background: #c4b49a;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .polaroid-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: sepia(0.15) contrast(0.95) brightness(1.05);
+  }
+  .polaroid-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none; mix-blend-mode: overlay;
+  }
+  .polaroid-caption {
+    position: absolute; bottom: 12px; left: 0; right: 0;
+    text-align: center; color: #8a6d4a; font-size: 13px; font-style: italic;
+  }
+
+  /* CHIBIS */
+  .dialogue-area {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; margin-top: 8px; width: min(94vw, 400px);
+    min-height: 230px; position: relative;
+  }
+  .chibi-col {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    width: 45%; position: relative; min-height: 230px;
+  }
+  .chibi {
+    width: 175px; height: auto; object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+    transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+    margin-top: auto; margin-bottom: -14px;
+  }
+  .chibi.dim {
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
+    opacity: 0.6; transform: scale(0.9);
+  }
+  .chibi-placeholder {
+    width: 125px; height: 162px; border-radius: 62px 62px 6px 6px;
+    background: #f0d0a0; border: 2px solid #8a6d4a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #7a5a3a;
+    margin-top: auto; margin-bottom: -14px;
+    transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  }
+  .chibi-placeholder.dim {
+    filter: grayscale(0.85) brightness(0.55); opacity: 0.6; transform: scale(0.9);
+  }
+
+  .bubble-wrap {
+    position: absolute; bottom: 100%; left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: -28px;
+    display: flex; justify-content: center;
+    width: max-content; max-width: 200px; z-index: 5;
+  }
+  .chibi-col:first-child .bubble-wrap { margin-left: 26px; }
+  .chibi-col:last-child .bubble-wrap { margin-right: 26px; }
+  .bubble {
+    background: #fff; border: 2px solid #8a6d4a; border-radius: 14px;
+    padding: 9px 14px; font-size: 12.5px; color: #5a4a3a; line-height: 1.35;
+    position: relative; max-width: 200px; text-align: center;
+    animation: bubbleIn 0.28s ease;
+  }
+  @keyframes bubbleIn {
+    0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble::after {
+    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
+    width: 0; height: 0; border: 9px solid transparent;
+    border-top-color: #8a6d4a; border-bottom: 0;
+  }
+  .bubble.shared { background: #fff0f5; border-color: #e05a8a; }
+  .bubble.shared::after { border-top-color: #e05a8a; }
+  .shared-bubble-wrap {
+    position: absolute; bottom: 100%; left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: -28px; z-index: 6;
+    display: flex; justify-content: center;
+    width: max-content; max-width: 220px;
+  }
+
+  /* JOKE SCREEN */
+  .joke-screen { padding: 24px 20px; }
+  .bouquet-img {
+    width: min(70vw, 300px);
+    max-height: 45vh;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+    margin-bottom: 8px;
+  }
+  .joke-row {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 10px; margin-top: 4px; position: relative;
+  }
+  .joke-chibi {
+    width: 160px; height: auto; object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+  }
+  .joke-chibi-placeholder {
+    width: 115px; height: 150px; border-radius: 57px 57px 6px 6px;
+    background: #f0d0a0; border: 2px solid #8a6d4a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #7a5a3a;
+  }
+  .joke-bubble {
+    background: #fff; border: 2px solid #8a6d4a; border-radius: 14px;
+    padding: 10px 16px; font-size: 15px; color: #5a4a3a;
+    line-height: 1.35; position: relative;
+    max-width: 220px; text-align: center;
+    margin-bottom: 60px;
+  }
+  .joke-bubble::after {
+    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
+    width: 0; height: 0; border: 9px solid transparent;
+    border-top-color: #8a6d4a; border-bottom: 0;
+  }
+  .try-again {
+    margin-top: 26px;
+    background: #e05a8a;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(224,90,138,0.5);
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  .try-again:active { transform: scale(0.95); }
+
+  /* CLOSING */
+  .closing-text {
+    color: #f5e6d3; font-size: 24px;
+    text-align: center; line-height: 1.6;
+    padding: 20px; letter-spacing: 1px;
+  }
+  .closing-text .heart {
+    display: block; font-size: 36px; margin-top: 16px;
+    animation: beat 1.2s infinite;
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 </style>
 </head>
 <body>
 
-<div class="phone" id="phone">
-  <div class="phone-screen">
-    <div class="lock-icon">🔒</div>
-    <div class="lock-title">ENTER PASSCODE</div>
-    <div class="lock-sub">"I love you" ~ </div>
-    <div class="dots" id="dots">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<!-- PHONE -->
+<div class="screen active" id="screen-phone">
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="phone-screen">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">ENTER PASSCODE</div>
+        <div class="lock-sub">"I love you" — in numbers</div>
+        <div class="dots" id="dots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="key" data-k="1">1</button>
+          <button class="key" data-k="2">2</button>
+          <button class="key" data-k="3">3</button>
+          <button class="key" data-k="4">4</button>
+          <button class="key" data-k="5">5</button>
+          <button class="key" data-k="6">6</button>
+          <button class="key" data-k="7">7</button>
+          <button class="key" data-k="8">8</button>
+          <button class="key" data-k="9">9</button>
+          <button class="key empty"></button>
+          <button class="key" data-k="0">0</button>
+          <button class="key del" data-k="del">⌫</button>
+        </div>
+      </div>
     </div>
-    <div class="keypad" id="keypad">
-      <button class="key" data-k="1">1</button>
-      <button class="key" data-k="2">2</button>
-      <button class="key" data-k="3">3</button>
-      <button class="key" data-k="4">4</button>
-      <button class="key" data-k="5">5</button>
-      <button class="key" data-k="6">6</button>
-      <button class="key" data-k="7">7</button>
-      <button class="key" data-k="8">8</button>
-      <button class="key" data-k="9">9</button>
-      <button class="key empty"></button>
-      <button class="key" data-k="0">0</button>
-      <button class="key del" data-k="del">⌫</button>
-    </div>
+  </div>
+  <div class="click-hint" id="hint1" style="display:none;">tap to continue →</div>
+</div>
+
+<!-- CASHIER -->
+<div class="screen" id="screen-cashier">
+  <img src="cashier.jpg" class="cashier-img" alt="">
+  <div class="click-hint">tap →</div>
+</div>
+
+<!-- ZOOM -->
+<div class="screen" id="screen-zoom">
+  <div class="zoom-frame">
+    <img src="cashier.jpg" class="zoom-img" id="zoom-img" alt="">
+  </div>
+  <div class="zoom-flash" id="zoom-flash"></div>
+</div>
+
+<!-- MEMORY -->
+<div class="screen memory-screen" id="screen-memory"></div>
+
+<!-- JOKE SCREEN -->
+<div class="screen joke-screen" id="screen-joke">
+  <img src="bouquet.png" class="bouquet-img" alt=""
+       onerror="this.outerHTML='&lt;div style=&quot;width:min(70vw,300px);height:30vh;border:2px dashed #8a6d4a;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#c9a87c;margin-bottom:8px;&quot;&gt;bouquet.png&lt;/div&gt;'">
+  <div class="joke-row">
+    <div class="joke-bubble">your password silly</div>
+    <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
+         onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
+  </div>
+  <button class="try-again" id="try-again">try again →</button>
+</div>
+
+<!-- CLOSING -->
+<div class="screen" id="screen-closing">
+  <div class="closing-text">
+    I LOVE YOU<br>ALWAYS ~
+    <span class="heart">💗</span>
   </div>
 </div>
 
 <script>
 (function() {
   var entered = '';
-  var ROUTES = {
-    '456838': 'wife.html',
-    '778437': 'alt.html'
-  };
+
+  var MEMORIES = [
+    {
+      img: 'memory1.jpg', caption: 'marshmallows',
+      lines: [
+        { who: 'me',  text: 'remember the first interaction we had... you flipping me off', emotion: 'happy' },
+        { who: 'her', text: 'HEY! you deserved it!', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory2.jpg', caption: 'sports fest',
+      lines: [
+        { who: 'her', text: 'how is the sports day special?', emotion: 'happy' },
+        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'nervous' }
+      ]
+    },
+    {
+      img: 'memory3.jpg', caption: 'making your present',
+      lines: [
+        { who: 'her', text: 'WAIT i remember this! never showed me the progress', emotion: 'blush' },
+        { who: 'me',  text: 'well... it looks like a mess ok.. i was going through it', emotion: 'laughing' }
+      ]
+    },
+    {
+      img: 'memory4.jpg', caption: 'the cat who played cupid',
+      lines: [
+        { who: 'her', text: 'KITTYYYYY!!!!!', emotion: 'happy' },
+        { who: 'me',  text: 'ISTG bro was the ultimate wingman, got to be near you without being awk', emotion: 'laughing' }
+      ]
+    },
+    {
+      img: 'memory5.jpg', caption: 'our most awkward photo',
+      lines: [
+        { who: 'me',  text: 'NOOO whyyy it\'s such an awkward picture', emotion: 'laughing' },
+        { who: 'her', text: 'it\'s okkk i love it <3', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory6.jpg', caption: 'the best ladybug date',
+      lines: [
+        { who: 'me',  text: 'remember my most "planned perfect date EVERRR"', emotion: 'happy' },
+        { who: 'her', text: 'not like i\'ve a pic from that day as my pfp or anything', emotion: 'surprised' }
+      ]
+    },
+    {
+      img: 'memory7.jpg', caption: 'stuck under the bridge',
+      lines: [
+        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'nervous' },
+        { who: 'her', text: 'flop? hey we cuddled under a bridge... i\'d say that\'s romantic', emotion: 'happy' }
+      ]
+    },
+    {
+      img: 'memory8.jpg', caption: 'walking you home',
+      lines: [
+        { who: 'me',  text: 'speaking of cuddling... i love the bus rides', emotion: 'happy' },
+        { who: 'her', text: 'i feel sleepy just thinking about it', emotion: 'blush' }
+      ]
+    },
+    {
+      img: 'memory9.jpg', caption: 'kissing you',
+      lines: [
+        { who: 'shared', text: 'ehehehehe', meEmotion: 'laughing', herEmotion: 'surprised' }
+      ]
+    }
+  ];
+
+  var HER_PASS = '456838';
+  var JOKE_PASS = '778437';
+
+  var memoryIdx = 0;
+  var lineIdx = 0;
   var dots = document.getElementById('dots').children;
   var phone = document.getElementById('phone');
+  var hint1 = document.getElementById('hint1');
+  var memoryScreen = document.getElementById('screen-memory');
+  var zoomImg = document.getElementById('zoom-img');
+  var zoomFlash = document.getElementById('zoom-flash');
+  var currentScreen = 'screen-phone';
+  var transitionLock = false;
 
   function updateDots() {
     for (var i = 0; i < 6; i++) {
@@ -157,11 +489,11 @@
     entered += k;
     updateDots();
     if (entered.length === 6) {
-      if (ROUTES[entered]) {
+      if (entered === HER_PASS) {
+        setTimeout(function() { hint1.style.display = 'block'; }, 300);
         phone.style.boxShadow = '0 20px 60px rgba(224,90,138,0.6), 0 0 40px rgba(224,90,138,0.4), inset 0 0 0 2px #333';
-        setTimeout(function() {
-          window.location.href = ROUTES[entered];
-        }, 350);
+      } else if (entered === JOKE_PASS) {
+        setTimeout(function() { showScreen('screen-joke'); }, 250);
       } else {
         setTimeout(function() { shake(); entered = ''; updateDots(); }, 200);
       }
@@ -172,6 +504,151 @@
     if (!btn || btn.classList.contains('empty')) return;
     handleKey(btn.getAttribute('data-k'));
   });
+
+  function showScreen(id) {
+    if (transitionLock) return;
+    transitionLock = true;
+    var oldEl = document.querySelector('.screen.active');
+    var newEl = document.getElementById(id);
+    if (oldEl) oldEl.classList.remove('active');
+    newEl.classList.add('active');
+    newEl.classList.add('flash');
+    setTimeout(function() { newEl.classList.remove('flash'); }, 450);
+    currentScreen = id;
+    setTimeout(function() { transitionLock = false; }, 400);
+  }
+
+  function meChibi(emotion, dim) {
+    return '<img src="chibi-me-' + emotion + '.png" class="chibi' + (dim ? ' dim' : '') + '" alt="" ' +
+      'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>me</div>\'">';
+  }
+  function herChibi(emotion, dim) {
+    return '<img src="chibi-her-' + emotion + '.png" class="chibi' + (dim ? ' dim' : '') + '" alt="" ' +
+      'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>her</div>\'">';
+  }
+
+  function renderMemory() {
+    var m = MEMORIES[memoryIdx];
+    var line = m.lines[lineIdx];
+    var meEmotion = 'happy', herEmotion = 'happy';
+    var meDim = false, herDim = false;
+
+    if (line.who === 'shared') {
+      meEmotion = line.meEmotion || line.emotion || 'happy';
+      herEmotion = line.herEmotion || line.emotion || 'happy';
+    } else {
+      var lastMe = null, lastHer = null;
+      for (var i = 0; i <= lineIdx; i++) {
+        if (m.lines[i].who === 'me') lastMe = m.lines[i].emotion;
+        if (m.lines[i].who === 'her') lastHer = m.lines[i].emotion;
+      }
+      meEmotion = lastMe || 'happy';
+      herEmotion = lastHer || 'happy';
+      meDim = (line.who !== 'me');
+      herDim = (line.who !== 'her');
+    }
+
+    var bubbleClass = 'bubble' + (line.who === 'shared' ? ' shared' : '');
+    var bubbleHTML = '<div class="' + bubbleClass + '">' + line.text + '</div>';
+    var meBubble = '', herBubble = '', sharedBubble = '';
+    if (line.who === 'shared') {
+      sharedBubble = '<div class="shared-bubble-wrap">' + bubbleHTML + '</div>';
+    } else if (line.who === 'me') {
+      meBubble = '<div class="bubble-wrap">' + bubbleHTML + '</div>';
+    } else {
+      herBubble = '<div class="bubble-wrap">' + bubbleHTML + '</div>';
+    }
+
+    memoryScreen.innerHTML =
+      '<div class="mem-count">MEMORY ' + (memoryIdx + 1) + ' / ' + MEMORIES.length + '</div>' +
+      '<div class="polaroid">' +
+        '<div class="polaroid-img"><img src="' + m.img + '" alt=""></div>' +
+        '<div class="polaroid-caption">' + m.caption + '</div>' +
+      '</div>' +
+      '<div class="dialogue-area">' +
+        '<div class="chibi-col">' + meBubble + meChibi(meEmotion, meDim) + '</div>' +
+        '<div class="chibi-col">' + herBubble + herChibi(herEmotion, herDim) + '</div>' +
+        sharedBubble +
+      '</div>' +
+      '<div class="click-hint">tap →</div>';
+  }
+
+  function advanceMemory() {
+    var m = MEMORIES[memoryIdx];
+    if (lineIdx < m.lines.length - 1) {
+      lineIdx++;
+      renderMemory();
+    } else {
+      memoryIdx++;
+      lineIdx = 0;
+      if (memoryIdx >= MEMORIES.length) {
+        showScreen('screen-closing');
+      } else {
+        renderMemory();
+        memoryScreen.classList.remove('active');
+        void memoryScreen.offsetWidth;
+        memoryScreen.classList.add('active');
+        memoryScreen.classList.add('flash');
+        setTimeout(function() { memoryScreen.classList.remove('flash'); }, 450);
+      }
+    }
+  }
+
+  function playZoom(callback) {
+    zoomImg.classList.remove('zooming');
+    zoomFlash.classList.remove('go');
+    void zoomImg.offsetWidth;
+    zoomImg.classList.add('zooming');
+    zoomFlash.classList.add('go');
+    setTimeout(function() { if (callback) callback(); }, 620);
+  }
+
+  // try again button on joke screen
+  document.getElementById('try-again').addEventListener('click', function(e) {
+    e.stopPropagation();
+    entered = '';
+    updateDots();
+    phone.style.boxShadow = '';
+    showScreen('screen-phone');
+    hint1.style.display = 'none';
+  });
+
+  document.body.addEventListener('click', function(e) {
+    if (e.target.closest('#keypad')) return;
+    if (e.target.closest('#try-again')) return;
+
+    if (currentScreen === 'screen-phone') {
+      if (hint1.style.display !== 'block') return;
+      showScreen('screen-cashier');
+      return;
+    }
+    if (transitionLock) return;
+
+    if (currentScreen === 'screen-cashier') {
+      transitionLock = true;
+      showScreen('screen-zoom');
+      setTimeout(function() {
+        playZoom(function() {
+          memoryIdx = 0;
+          lineIdx = 0;
+          renderMemory();
+          var memEl = document.getElementById('screen-memory');
+          document.querySelector('.screen.active').classList.remove('active');
+          memEl.classList.add('active');
+          memEl.classList.add('flash');
+          setTimeout(function() { memEl.classList.remove('flash'); }, 450);
+          currentScreen = 'screen-memory';
+          transitionLock = false;
+        });
+      }, 400);
+      return;
+    }
+    if (currentScreen === 'screen-memory') {
+      advanceMemory();
+      return;
+    }
+  });
+
   document.addEventListener('keydown', function(e) {
     if (e.key >= '0' && e.key <= '9') handleKey(e.key);
     if (e.key === 'Backspace') handleKey('del');
