@@ -264,18 +264,26 @@
     transform: scale(0.9);
   }
 
-  /* Bubble anchored above the chibi's head — moved down and toward center */
+  /* Bubble anchored above the chibi's head — lower + nudged inward */
   .bubble-wrap {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: -4px;                /* closer to the chibi */
+    margin-bottom: -18px;                /* dropped down toward the chibi */
     display: flex;
     justify-content: center;
     width: max-content;
     max-width: 200px;
     z-index: 5;
+  }
+  /* my bubble nudges right (inward) */
+  .chibi-col:first-child .bubble-wrap {
+    margin-left: 26px;
+  }
+  /* her bubble nudges left (inward) */
+  .chibi-col:last-child .bubble-wrap {
+    margin-right: 26px;
   }
   .bubble {
     background: #fff;
@@ -316,7 +324,7 @@
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: -4px;
+    margin-bottom: -18px;
     z-index: 6;
     display: flex;
     justify-content: center;
