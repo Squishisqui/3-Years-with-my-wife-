@@ -269,19 +269,59 @@
     width: max-content; max-width: 220px;
   }
 
- <!-- JOKE SCREEN -->
-<div class="screen joke-screen" id="screen-joke">
-  <img src="bouquet.png" class="bouquet-img" alt=""
-       onerror="this.style.display='none';document.getElementById('screen-joke').style.background='linear-gradient(160deg,#3a2e24,#1a1410)';">
-  <div class="joke-overlay">
-    <div class="joke-row">
-      <div class="joke-bubble">your password silly</div>
-      <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
-           onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
-    </div>
-    <button class="try-again" id="try-again">try again →</button>
-  </div>
-</div>
+  /* JOKE SCREEN — full-screen bouquet + floating back button */
+  .joke-screen {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    justify-content: flex-end;
+  }
+  .joke-screen img.bouquet-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    z-index: 0;
+    margin: 0;
+  }
+  .back-btn {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 40px;
+    background: rgba(255,255,255,0.92);
+    color: #b05a7a;
+    border: 2px solid #e05a8a;
+    border-radius: 24px;
+    padding: 12px 30px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    transition: transform 0.1s;
+  }
+  .back-btn:active { transform: scale(0.95); }
+
+  /* CLOSING */
+  .closing-text {
+    color: #f5e6d3; font-size: 24px;
+    text-align: center; line-height: 1.6;
+    padding: 20px; letter-spacing: 1px;
+  }
+  .closing-text .heart {
+    display: block; font-size: 36px; margin-top: 16px;
+    animation: beat 1.2s infinite;
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+</style>
+</head>
+<body>
+
 <!-- PHONE -->
 <div class="screen active" id="screen-phone">
   <div class="phone-wrap">
