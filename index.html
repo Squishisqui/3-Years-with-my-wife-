@@ -264,13 +264,13 @@
     transform: scale(0.9);
   }
 
-  /* Bubble anchored above the chibi's head */
+  /* Bubble anchored above the chibi's head — moved down and toward center */
   .bubble-wrap {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: 8px;
+    margin-bottom: -4px;                /* closer to the chibi */
     display: flex;
     justify-content: center;
     width: max-content;
@@ -316,7 +316,7 @@
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: 8px;
+    margin-bottom: -4px;
     z-index: 6;
     display: flex;
     justify-content: center;
@@ -421,7 +421,7 @@
       img: 'memory2.jpg', caption: 'sports fest',
       lines: [
         { who: 'her', text: 'how is the sports day special?', emotion: 'happy' },
-        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'blush' }
+        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'nervous' }
       ]
     },
     {
@@ -455,7 +455,7 @@
     {
       img: 'memory7.jpg', caption: 'stuck under the bridge',
       lines: [
-        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'blush' },
+        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'nervous' },
         { who: 'her', text: 'flop? hey we cuddled under a bridge... i\'d say that\'s romantic', emotion: 'happy' }
       ]
     },
@@ -469,7 +469,7 @@
     {
       img: 'memory9.jpg', caption: 'kissing you',
       lines: [
-        { who: 'shared', text: 'ehehehehe', emotion: 'blush' }
+        { who: 'shared', text: 'ehehehehe', meEmotion: 'laughing', herEmotion: 'surprised' }
       ]
     }
   ];
@@ -544,8 +544,8 @@
     var meDim = false, herDim = false;
 
     if (line.who === 'shared') {
-      meEmotion = line.emotion;
-      herEmotion = line.emotion;
+      meEmotion = line.meEmotion || line.emotion || 'happy';
+      herEmotion = line.herEmotion || line.emotion || 'happy';
       meDim = false;
       herDim = false;
     } else {
