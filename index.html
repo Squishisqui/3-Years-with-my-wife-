@@ -218,9 +218,9 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 8px;                    /* pulled up so bigger chibis fit */
+    margin-top: 8px;
     width: min(94vw, 400px);
-    min-height: 230px;                  /* more room for bigger chibis */
+    min-height: 230px;
     position: relative;
   }
   .chibi-col {
@@ -233,13 +233,13 @@
     min-height: 230px;
   }
   .chibi {
-    width: 175px;                       /* BIGGER */
+    width: 175px;
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
     transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
     margin-top: auto;
-    margin-bottom: -14px;               /* brought DOWN */
+    margin-bottom: -14px;
   }
   .chibi.dim {
     filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
@@ -247,7 +247,7 @@
     transform: scale(0.9);
   }
   .chibi-placeholder {
-    width: 125px; height: 162px;        /* scaled to match */
+    width: 125px; height: 162px;
     border-radius: 62px 62px 6px 6px;
     background: #f0d0a0;
     border: 2px solid #8a6d4a;
@@ -266,13 +266,12 @@
     transform: scale(0.9);
   }
 
-  /* Bubble anchored above the chibi's head — lowered + nudged inward */
   .bubble-wrap {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    margin-bottom: -28px;               /* dropped way down toward the chibi */
+    margin-bottom: -28px;
     display: flex;
     justify-content: center;
     width: max-content;
@@ -411,9 +410,10 @@
 <script>
 (function() {
   var entered = '';
-  var CORRECT = '456838';
+  var activeMemories = null;   // set based on password
 
-  var MEMORIES = [
+  // ===== ALL 9 MEMORIES =====
+  var ALL_MEMORIES = [
     {
       img: 'memory1.jpg', caption: 'marshmallows',
       lines: [
@@ -478,6 +478,15 @@
     }
   ];
 
+  // ===== PASSWORDS =====
+  // 456838 -> her (all 9 memories)
+  // 778437 -> friend (first 6 memories)
+  var PASSWORDS = {
+    '456838': ALL_MEMORIES,
+    '778437': ALL_MEMORIES.slice(0, 6)
+  };
+
+  var MEMORIES = [];
   var memoryIdx = 0;
   var lineIdx = 0;
   var dots = document.getElementById('dots').children;
@@ -504,7 +513,8 @@
     entered += k;
     updateDots();
     if (entered.length === 6) {
-      if (entered === CORRECT) {
+      if (PASSWORDS[entered]) {
+        activeMemories = PASSWORDS[entered];
         setTimeout(function() { hint1.style.display = 'block'; }, 300);
         phone.style.boxShadow = '0 20px 60px rgba(224,90,138,0.6), 0 0 40px rgba(224,90,138,0.4), inset 0 0 0 2px #333';
       } else {
@@ -634,6 +644,7 @@
       showScreen('screen-zoom');
       setTimeout(function() {
         playZoom(function() {
+          MEMORIES = activeMemories;
           memoryIdx = 0;
           lineIdx = 0;
           renderMemory();
