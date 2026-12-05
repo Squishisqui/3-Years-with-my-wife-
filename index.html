@@ -40,7 +40,7 @@
 
   .click-hint {
     position: fixed;
-    bottom: 24px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     color: rgba(255,240,220,0.5);
@@ -165,20 +165,20 @@
   }
 
   /* MEMORY */
-  .memory-screen { padding: 24px 20px; }
+  .memory-screen { padding: 16px 14px; }
   .mem-count {
     color: rgba(255,240,220,0.35);
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .polaroid {
     background: #faf6ee;
-    padding: 12px 12px 42px;
+    padding: 14px 14px 48px;
     border-radius: 3px;
     box-shadow: 0 12px 40px rgba(0,0,0,0.6);
     transform: rotate(-2deg);
-    width: min(62vw, 270px);
+    width: min(78vw, 340px);
     position: relative;
   }
   .polaroid-img {
@@ -204,11 +204,11 @@
   }
   .polaroid-caption {
     position: absolute;
-    bottom: 10px;
+    bottom: 12px;
     left: 0; right: 0;
     text-align: center;
     color: #8a6d4a;
-    font-size: 12px;
+    font-size: 13px;
     font-style: italic;
   }
 
@@ -216,87 +216,92 @@
   .dialogue-area {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
     margin-top: 16px;
-    width: min(88vw, 370px);
-    justify-content: center;
-    min-height: 120px;
+    width: min(94vw, 400px);
+    min-height: 190px;
+    position: relative;
+  }
+  .chibi-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 45%;
+    position: relative;
+    min-height: 190px;
   }
   .chibi {
-    width: 72px;
+    width: 140px;
     height: auto;
-    flex-shrink: 0;
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
     transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+    margin-top: auto;
   }
   .chibi.dim {
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)) grayscale(0.85) brightness(0.55);
     opacity: 0.6;
-    transform: scale(0.92);
+    transform: scale(0.9);
   }
   .chibi-placeholder {
-    width: 54px; height: 72px;
-    border-radius: 27px 27px 4px 4px;
+    width: 100px; height: 130px;
+    border-radius: 50px 50px 6px 6px;
     background: #f0d0a0;
     border: 2px solid #8a6d4a;
-    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
+    font-size: 12px;
     color: #7a5a3a;
+    margin-top: auto;
     transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
   }
   .chibi-placeholder.dim {
     filter: grayscale(0.85) brightness(0.55);
     opacity: 0.6;
-    transform: scale(0.92);
+    transform: scale(0.9);
   }
-  .bubble-area {
-    flex: 1;
+
+  /* Bubble anchored above the chibi's head */
+  .bubble-wrap {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 22px;
-    min-height: 70px;
-    justify-content: flex-end;
+    justify-content: center;
+    width: max-content;
+    max-width: 200px;
+    z-index: 5;
   }
   .bubble {
     background: #fff;
     border: 2px solid #8a6d4a;
     border-radius: 14px;
-    padding: 8px 13px;
-    font-size: 12px;
+    padding: 9px 14px;
+    font-size: 12.5px;
     color: #5a4a3a;
-    line-height: 1.4;
+    line-height: 1.35;
     position: relative;
     max-width: 200px;
     text-align: center;
-    animation: bubbleIn 0.3s ease;
+    animation: bubbleIn 0.28s ease;
   }
   @keyframes bubbleIn {
-    0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+    0% { opacity: 0; transform: translateY(6px) scale(0.95); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .bubble.me::after {
+  .bubble::after {
     content: '';
     position: absolute;
-    bottom: -8px;
-    left: 14px;
+    bottom: -9px;
+    left: 50%;
+    margin-left: -9px;
     width: 0; height: 0;
-    border: 8px solid transparent;
-    border-top-color: #8a6d4a;
-    border-bottom: 0;
-  }
-  .bubble.her::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    right: 14px;
-    width: 0; height: 0;
-    border: 8px solid transparent;
+    border: 9px solid transparent;
     border-top-color: #8a6d4a;
     border-bottom: 0;
   }
@@ -304,16 +309,19 @@
     background: #fff0f5;
     border-color: #e05a8a;
   }
-  .bubble.shared::after {
-    content: '';
+  .bubble.shared::after { border-top-color: #e05a8a; }
+
+  .shared-bubble-wrap {
     position: absolute;
-    bottom: -8px;
+    bottom: 100%;
     left: 50%;
-    margin-left: -8px;
-    width: 0; height: 0;
-    border: 8px solid transparent;
-    border-top-color: #e05a8a;
-    border-bottom: 0;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    max-width: 220px;
   }
 
   /* CLOSING */
@@ -401,9 +409,6 @@
   var entered = '';
   var CORRECT = '456838';
 
-  // ===== MEMORIES =====
-  // Each memory has lines. A line = { who: 'me' | 'her' | 'shared', text, emotion }
-  // Emotion = filename suffix for that chibi (chibi-me-<emotion>.png / chibi-her-<emotion>.png)
   var MEMORIES = [
     {
       img: 'memory1.jpg', caption: 'marshmallows',
@@ -416,7 +421,7 @@
       img: 'memory2.jpg', caption: 'sports fest',
       lines: [
         { who: 'her', text: 'how is the sports day special?', emotion: 'happy' },
-        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'blush' }
+        { who: 'me',  text: 'well.. i was trying to talk to you.. you were so quiet i was scared to', emotion: 'nervous' }
       ]
     },
     {
@@ -450,7 +455,7 @@
     {
       img: 'memory7.jpg', caption: 'stuck under the bridge',
       lines: [
-        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'blush' },
+        { who: 'me',  text: 'and one of my more flopped dates', emotion: 'nervous' },
         { who: 'her', text: 'flop? hey we cuddled under a bridge... i\'d say that\'s romantic', emotion: 'happy' }
       ]
     },
@@ -522,7 +527,6 @@
     setTimeout(function() { transitionLock = false; }, 400);
   }
 
-  // ===== CHIBI HELPERS =====
   function meChibi(emotion, dim) {
     return '<img src="chibi-me-' + emotion + '.png" class="chibi' + (dim ? ' dim' : '') + '" alt="" ' +
       'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>me</div>\'">';
@@ -532,23 +536,19 @@
       'onerror="this.outerHTML=\'<div class=&quot;chibi-placeholder' + (dim ? ' dim' : '') + '&quot;>her</div>\'">';
   }
 
-  // ===== RENDER MEMORY AT CURRENT LINE =====
   function renderMemory() {
     var m = MEMORIES[memoryIdx];
     var line = m.lines[lineIdx];
 
-    // decide chibi emotions + who's lit
     var meEmotion = 'happy', herEmotion = 'happy';
     var meDim = false, herDim = false;
 
     if (line.who === 'shared') {
-      // both lit, use the shared emotion for both
       meEmotion = line.emotion;
       herEmotion = line.emotion;
       meDim = false;
       herDim = false;
     } else {
-      // find the most recent emotion for each speaker up to this line
       var lastMe = null, lastHer = null;
       for (var i = 0; i <= lineIdx; i++) {
         if (m.lines[i].who === 'me') lastMe = m.lines[i].emotion;
@@ -560,7 +560,17 @@
       herDim = (line.who !== 'her');
     }
 
-    var bubbleClass = line.who === 'shared' ? 'bubble shared' : 'bubble ' + line.who;
+    var bubbleClass = 'bubble' + (line.who === 'shared' ? ' shared' : '');
+    var bubbleHTML = '<div class="' + bubbleClass + '">' + line.text + '</div>';
+
+    var meBubble = '', herBubble = '', sharedBubble = '';
+    if (line.who === 'shared') {
+      sharedBubble = '<div class="shared-bubble-wrap">' + bubbleHTML + '</div>';
+    } else if (line.who === 'me') {
+      meBubble = '<div class="bubble-wrap">' + bubbleHTML + '</div>';
+    } else {
+      herBubble = '<div class="bubble-wrap">' + bubbleHTML + '</div>';
+    }
 
     memoryScreen.innerHTML =
       '<div class="mem-count">MEMORY ' + (memoryIdx + 1) + ' / ' + MEMORIES.length + '</div>' +
@@ -569,24 +579,19 @@
         '<div class="polaroid-caption">' + m.caption + '</div>' +
       '</div>' +
       '<div class="dialogue-area">' +
-        meChibi(meEmotion, meDim) +
-        '<div class="bubble-area">' +
-          '<div class="' + bubbleClass + '">' + line.text + '</div>' +
-        '</div>' +
-        herChibi(herEmotion, herDim) +
+        '<div class="chibi-col">' + meBubble + meChibi(meEmotion, meDim) + '</div>' +
+        '<div class="chibi-col">' + herBubble + herChibi(herEmotion, herDim) + '</div>' +
+        sharedBubble +
       '</div>' +
       '<div class="click-hint">tap →</div>';
   }
 
-  // ===== TAP HANDLING IN MEMORY =====
   function advanceMemory() {
     var m = MEMORIES[memoryIdx];
     if (lineIdx < m.lines.length - 1) {
-      // reveal next line in same memory
       lineIdx++;
       renderMemory();
     } else {
-      // move to next memory
       memoryIdx++;
       lineIdx = 0;
       if (memoryIdx >= MEMORIES.length) {
