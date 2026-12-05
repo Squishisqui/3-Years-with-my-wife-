@@ -257,55 +257,18 @@
   }
 
   /* JOKE SCREEN */
-  .joke-screen { padding: 24px 20px; }
+  .joke-screen {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
   .bouquet-img {
-    width: min(70vw, 300px);
-    max-height: 45vh;
-    object-fit: contain;
-    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
-    margin-bottom: 8px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .joke-row {
-    display: flex; align-items: flex-end; justify-content: center;
-    gap: 10px; margin-top: 4px; position: relative;
-  }
-  .joke-chibi {
-    width: 160px; height: auto; object-fit: contain;
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
-  }
-  .joke-chibi-placeholder {
-    width: 115px; height: 150px; border-radius: 57px 57px 6px 6px;
-    background: #f0d0a0; border: 2px solid #8a6d4a;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #7a5a3a;
-  }
-  .joke-bubble {
-    background: #fff; border: 2px solid #8a6d4a; border-radius: 14px;
-    padding: 10px 16px; font-size: 15px; color: #5a4a3a;
-    line-height: 1.35; position: relative;
-    max-width: 220px; text-align: center;
-    margin-bottom: 60px;
-  }
-  .joke-bubble::after {
-    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
-    width: 0; height: 0; border: 9px solid transparent;
-    border-top-color: #8a6d4a; border-bottom: 0;
-  }
-  .try-again {
-    margin-top: 26px;
-    background: #e05a8a;
-    color: #fff;
-    border: none;
-    border-radius: 24px;
-    padding: 12px 28px;
-    font-size: 15px;
-    font-family: inherit;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(224,90,138,0.5);
-    transition: transform 0.1s, box-shadow 0.2s;
-  }
-  .try-again:active { transform: scale(0.95); }
 
   /* CLOSING */
   .closing-text {
@@ -373,14 +336,7 @@
 
 <!-- JOKE SCREEN -->
 <div class="screen joke-screen" id="screen-joke">
-  <img src="bouquet.png" class="bouquet-img" alt=""
-       onerror="this.outerHTML='&lt;div style=&quot;width:min(70vw,300px);height:30vh;border:2px dashed #8a6d4a;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#c9a87c;margin-bottom:8px;&quot;&gt;bouquet.png&lt;/div&gt;'">
-  <div class="joke-row">
-    <div class="joke-bubble">your password silly</div>
-    <img src="chibi-me-laughing.png" class="joke-chibi" alt=""
-         onerror="this.outerHTML='&lt;div class=&quot;joke-chibi-placeholder&quot;&gt;me&lt;/div&gt;'">
-  </div>
-  <button class="try-again" id="try-again">try again →</button>
+  <img src="bouquet.png" class="bouquet-img" alt="">
 </div>
 
 <!-- CLOSING -->
@@ -603,19 +559,8 @@
     setTimeout(function() { if (callback) callback(); }, 620);
   }
 
-  // try again button on joke screen
-  document.getElementById('try-again').addEventListener('click', function(e) {
-    e.stopPropagation();
-    entered = '';
-    updateDots();
-    phone.style.boxShadow = '';
-    showScreen('screen-phone');
-    hint1.style.display = 'none';
-  });
-
   document.body.addEventListener('click', function(e) {
     if (e.target.closest('#keypad')) return;
-    if (e.target.closest('#try-again')) return;
 
     if (currentScreen === 'screen-phone') {
       if (hint1.style.display !== 'block') return;
