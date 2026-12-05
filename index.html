@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Story</title>
+<link rel="preload" as="image" href="cashier.jpg">
+<link rel="preload" as="image" href="chibi-me-happy.png">
+<link rel="preload" as="image" href="chibi-her-happy.png">
+<link rel="preload" as="image" href="bouquet.jpg">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -125,7 +129,7 @@
   .key.empty { visibility: hidden; }
   .key.del { font-size: 14px; }
 
-  /* CASHIER + ZOOM (combined) */
+  /* CASHIER + ZOOM */
   #screen-cashier { padding: 0; overflow: hidden; }
   .cashier-frame {
     width: 100%; height: 100%;
@@ -265,7 +269,7 @@
     width: max-content; max-width: 220px;
   }
 
-  /* JOKE SCREEN */
+  /* JOKE SCREEN — bouquet only + back button */
   .joke-screen {
     padding: 0;
     position: relative;
@@ -279,52 +283,23 @@
     object-fit: cover;
     z-index: 0;
   }
-  .joke-overlay {
+  .back-btn {
     position: relative;
     z-index: 2;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-end;
-    width: 100%;
-    padding: 0 20px 60px;
-    background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, rgba(26,20,16,0.3) 55%, transparent 100%);
-  }
-  .joke-row {
-    display: flex; align-items: flex-end; justify-content: center;
-    gap: 10px; position: relative;
-  }
-  .joke-chibi {
-    width: 160px; height: auto; object-fit: contain;
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.65));
-  }
-  .joke-chibi-placeholder {
-    width: 115px; height: 150px; border-radius: 57px 57px 6px 6px;
-    background: #f0d0a0; border: 2px solid #8a6d4a;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; color: #7a5a3a;
-  }
-  .joke-bubble {
-    background: #fff; border: 2px solid #8a6d4a; border-radius: 14px;
-    padding: 10px 16px; font-size: 15px; color: #5a4a3a;
-    line-height: 1.35; position: relative;
-    max-width: 220px; text-align: center;
-    margin-bottom: 60px;
-  }
-  .joke-bubble::after {
-    content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -9px;
-    width: 0; height: 0; border: 9px solid transparent;
-    border-top-color: #8a6d4a; border-bottom: 0;
-  }
-  .try-again {
-    margin-top: 26px;
-    background: #e05a8a; color: #fff;
-    border: none; border-radius: 24px;
-    padding: 12px 28px;
-    font-size: 15px; font-family: inherit; font-weight: bold;
+    margin-bottom: 40px;
+    background: rgba(255,255,255,0.9);
+    color: #b05a7a;
+    border: 2px solid #e05a8a;
+    border-radius: 24px;
+    padding: 12px 30px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(224,90,138,0.5);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
     transition: transform 0.1s;
   }
-  .try-again:active { transform: scale(0.95); }
+  .back-btn:active { transform: scale(0.95); }
 
   /* CLOSING */
   .closing-text {
@@ -386,11 +361,9 @@
 
 <!-- JOKE SCREEN -->
 <div class="screen joke-screen" id="screen-joke">
-  <img src="bouquet.png" class="bouquet-img" alt=""
+  <img src="bouquet.jpg" class="bouquet-img" alt=""
        onerror="this.style.display='none';document.getElementById('screen-joke').style.background='linear-gradient(160deg,#3a2e24,#1a1410)';">
-  <div class="joke-overlay"
-    <button class="try-again" id="try-again">try again →</button>
-  </div>
+  <button class="back-btn" id="back-btn">← back</button>
 </div>
 
 <!-- CLOSING -->
@@ -572,7 +545,7 @@
     memoryScreen.innerHTML =
       '<div class="mem-count">MEMORY ' + (memoryIdx + 1) + ' / ' + MEMORIES.length + '</div>' +
       '<div class="polaroid">' +
-        '<div class="polaroid-img"><img src="' + m.img + '" alt=""></div>' +
+        '<div class="polaroid-img"><img src="' + m.img + '" alt="" loading="lazy"></div>' +
         '<div class="polaroid-caption">' + m.caption + '</div>' +
       '</div>' +
       '<div class="dialogue-area">' +
@@ -604,7 +577,6 @@
     }
   }
 
-  // ZOOM happens ON the cashier screen
   function triggerZoom() {
     transitionLock = true;
     cashierHint.style.display = 'none';
@@ -627,7 +599,6 @@
       currentScreen = 'screen-memory';
       transitionLock = false;
 
-      // reset cashier zoom state so if they ever return it's clean
       setTimeout(function() {
         cashierImg.classList.remove('zooming');
         zoomFlash.classList.remove('go');
@@ -636,7 +607,7 @@
     }, 620);
   }
 
-  document.getElementById('try-again').addEventListener('click', function(e) {
+  document.getElementById('back-btn').addEventListener('click', function(e) {
     e.stopPropagation();
     entered = '';
     updateDots();
@@ -646,7 +617,7 @@
 
   document.body.addEventListener('click', function(e) {
     if (e.target.closest('#keypad')) return;
-    if (e.target.closest('#try-again')) return;
+    if (e.target.closest('#back-btn')) return;
     if (transitionLock) return;
 
     if (currentScreen === 'screen-cashier') {
